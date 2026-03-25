@@ -586,10 +586,9 @@ services:
     ports:
       - "8000:8000"
     depends_on:
-      postgres:
-        condition: service_healthy
-      backend:
-        condition: service_healthy   # wait for backend HTTP to be ready, not just started
+      - postgres
+      - backend
+          # wait for backend HTTP to be ready, not just started
     environment:
       # Required for Chainlit auth cookie signing
       CHAINLIT_AUTH_SECRET: ${CHAINLIT_AUTH_SECRET}
