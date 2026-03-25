@@ -1,0 +1,1359 @@
+{
+  "rule_set": "GST SQL Rules",
+  "total_rules": 100,
+  "rules": [
+    {
+      "rule_id": "R001",
+      "sql_query": "SELECT i.invoice_id FROM invoices i JOIN businesses b ON i.business_id=b.business_id WHERE b.registration_status=0;",
+      "natural_description": "This rule identifies unregistered or inactive businesses without valid GST registration.",
+      "category_tags": [
+        "registration"
+      ],
+      "example_queries": [
+        "unregistered companies",
+        "inactive businesses",
+        "no GST registration"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R002",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE gst_amount < invoice_amount*0.18;",
+      "natural_description": "This rule identifies invoices where GST charged is below the standard 18% rate.",
+      "category_tags": [
+        "gst_mismatch"
+      ],
+      "example_queries": [
+        "gst mismatch",
+        "wrong gst",
+        "low tax charged"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R003",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_status=0 AND invoice_date < CURRENT_DATE - INTERVAL '60 days';",
+      "natural_description": "This rule identifies unpaid or pending invoices and invoices older than 60 days.",
+      "category_tags": [
+        "unpaid",
+        "date_filter"
+      ],
+      "example_queries": [
+        "unpaid invoices",
+        "pending dues",
+        "outstanding bills",
+        "invoices older than 60 days"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R004",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE fraud_flag=1;",
+      "natural_description": "This rule identifies invoices that have been flagged as fraudulent or suspicious.",
+      "category_tags": [
+        "fraud"
+      ],
+      "example_queries": [
+        "fake bills",
+        "bogus invoices",
+        "fraud flagged"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R005",
+      "sql_query": "SELECT business_id FROM businesses WHERE risk_category='High';",
+      "natural_description": "This rule identifies businesses classified as high risk.",
+      "category_tags": [
+        "risk"
+      ],
+      "example_queries": [
+        "high risk companies",
+        "risky businesses"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R006",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount > 500000;",
+      "natural_description": "This rule identifies high value invoices above 5 lakh rupees.",
+      "category_tags": [
+        "high_value"
+      ],
+      "example_queries": [
+        "invoices over 5 lakh",
+        "large billing amounts",
+        "high value"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R007",
+      "sql_query": "SELECT b.business_id FROM businesses b LEFT JOIN invoices i ON b.business_id=i.business_id WHERE i.invoice_id IS NULL;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r007",
+        "find r007"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R008",
+      "sql_query": "SELECT invoice_id FROM payments WHERE payment_status=0;",
+      "natural_description": "This rule identifies failed or pending payments.",
+      "category_tags": [
+        "payment_failed"
+      ],
+      "example_queries": [
+        "payment failed",
+        "pending payment",
+        "unsuccessful transaction"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R009",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_status=0;",
+      "natural_description": "This rule identifies unpaid or pending invoices.",
+      "category_tags": [
+        "unpaid"
+      ],
+      "example_queries": [
+        "unpaid invoices",
+        "pending dues",
+        "outstanding bills"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R010",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING COUNT(*) > 5;",
+      "natural_description": "This rule identifies businesses with more than 5 invoices.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r010",
+        "find r010"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R011",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE gst_amount > invoice_amount*0.25;",
+      "natural_description": "This rule identifies invoices where GST charged is abnormally high, above 25%.",
+      "category_tags": [
+        "gst_mismatch"
+      ],
+      "example_queries": [
+        "excess gst",
+        "overcharged tax",
+        "high gst"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R012",
+      "sql_query": "SELECT i.invoice_id FROM invoices i JOIN payments p ON i.invoice_id=p.invoice_id WHERE p.payment_amount < i.invoice_amount*0.5;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r012",
+        "find r012"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R013",
+      "sql_query": "SELECT business_id FROM businesses WHERE registration_status=1 AND risk_category='High';",
+      "natural_description": "This rule identifies businesses classified as high risk.",
+      "category_tags": [
+        "risk"
+      ],
+      "example_queries": [
+        "high risk companies",
+        "risky businesses"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R014",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_date > CURRENT_DATE;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r014",
+        "find r014"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R015",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount BETWEEN 100000 AND 200000;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r015",
+        "find r015"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R016",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount > (SELECT AVG(invoice_amount) FROM invoices);",
+      "natural_description": "This rule identifies invoices that exceed the overall average amount.",
+      "category_tags": [
+        "statistical"
+      ],
+      "example_queries": [
+        "above average invoices",
+        "larger than average",
+        "outliers"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R017",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING SUM(invoice_amount) > 2000000;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r017",
+        "find r017"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R018",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE EXTRACT(MONTH FROM invoice_date)=EXTRACT(MONTH FROM CURRENT_DATE);",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r018",
+        "find r018"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R019",
+      "sql_query": "SELECT invoice_id FROM invoices ORDER BY invoice_amount DESC LIMIT 10;",
+      "natural_description": "This rule identifies the top 10 highest value invoices.",
+      "category_tags": [
+        "top_n"
+      ],
+      "example_queries": [
+        "top 10 biggest",
+        "highest invoices",
+        "maximum amount"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R020",
+      "sql_query": "SELECT business_id FROM businesses WHERE city='Mumbai';",
+      "natural_description": "This rule identifies businesses located in Mumbai.",
+      "category_tags": [
+        "location"
+      ],
+      "example_queries": [
+        "Mumbai businesses"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R021",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE fraud_flag=0 AND invoice_amount>700000;",
+      "natural_description": "This rule identifies high value invoices above 7 lakh rupees.",
+      "category_tags": [
+        "high_value"
+      ],
+      "example_queries": [
+        "invoices over 7 lakh",
+        "large billing amounts",
+        "high value"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R022",
+      "sql_query": "SELECT invoice_id FROM payments GROUP BY invoice_id HAVING COUNT(*)>2;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r022",
+        "find r022"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R023",
+      "sql_query": "SELECT business_id FROM businesses WHERE created_at < CURRENT_DATE - INTERVAL '365 days';",
+      "natural_description": "This rule identifies invoices older than 365 days.",
+      "category_tags": [
+        "date_filter"
+      ],
+      "example_queries": [
+        "invoices older than 365 days"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R024",
+      "sql_query": "SELECT i.invoice_id FROM invoices i JOIN businesses b ON i.business_id=b.business_id WHERE b.city='Delhi' AND i.invoice_amount>300000;",
+      "natural_description": "This rule identifies high value invoices above 3 lakh rupees and businesses located in Delhi.",
+      "category_tags": [
+        "high_value",
+        "location"
+      ],
+      "example_queries": [
+        "invoices over 3 lakh",
+        "large billing amounts",
+        "high value",
+        "Delhi businesses"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R025",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_status=1 AND fraud_flag=1;",
+      "natural_description": "This rule identifies invoices that have been flagged as fraudulent or suspicious.",
+      "category_tags": [
+        "fraud"
+      ],
+      "example_queries": [
+        "fake bills",
+        "bogus invoices",
+        "fraud flagged"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R026",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE gst_amount=0;",
+      "natural_description": "This rule identifies invoices where no GST was charged at all.",
+      "category_tags": [
+        "zero_gst"
+      ],
+      "example_queries": [
+        "zero gst",
+        "no tax billed",
+        "gst missing"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R027",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING COUNT(*)=1;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r027",
+        "find r027"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R028",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount < 20000;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r028",
+        "find r028"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R029",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_date BETWEEN CURRENT_DATE-INTERVAL '30 days' AND CURRENT_DATE;",
+      "natural_description": "This rule identifies invoices older than 30 days.",
+      "category_tags": [
+        "date_filter"
+      ],
+      "example_queries": [
+        "invoices older than 30 days"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R030",
+      "sql_query": "SELECT b.business_id FROM businesses b JOIN invoices i ON b.business_id=i.business_id GROUP BY b.business_id HAVING COUNT(i.invoice_id)>10;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r030",
+        "find r030"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R031",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount > 1000000;",
+      "natural_description": "This rule identifies high value invoices above 10 lakh rupees.",
+      "category_tags": [
+        "high_value"
+      ],
+      "example_queries": [
+        "invoices over 10 lakh",
+        "large billing amounts",
+        "high value"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R032",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING AVG(invoice_amount) > 400000;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r032",
+        "find r032"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R033",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE gst_amount <> invoice_amount*0.18;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r033",
+        "find r033"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R034",
+      "sql_query": "SELECT business_id FROM businesses WHERE risk_category='Medium' AND registration_status=0;",
+      "natural_description": "This rule identifies unregistered or inactive businesses without valid GST registration.",
+      "category_tags": [
+        "registration"
+      ],
+      "example_queries": [
+        "unregistered companies",
+        "inactive businesses",
+        "no GST registration"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R035",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_status=0 AND fraud_flag=1;",
+      "natural_description": "This rule identifies invoices that have been flagged as fraudulent or suspicious and unpaid or pending invoices.",
+      "category_tags": [
+        "fraud",
+        "unpaid"
+      ],
+      "example_queries": [
+        "fake bills",
+        "bogus invoices",
+        "fraud flagged",
+        "unpaid invoices",
+        "pending dues"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R036",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING SUM(gst_amount) > 500000;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r036",
+        "find r036"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R037",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount < (SELECT MIN(invoice_amount) FROM invoices);",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r037",
+        "find r037"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R038",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount > (SELECT MAX(invoice_amount)*0.9 FROM invoices);",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r038",
+        "find r038"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R039",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_date < CURRENT_DATE - INTERVAL '180 days';",
+      "natural_description": "This rule identifies invoices older than 180 days.",
+      "category_tags": [
+        "date_filter"
+      ],
+      "example_queries": [
+        "invoices older than 180 days"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R040",
+      "sql_query": "SELECT business_id FROM businesses WHERE city='Ahmedabad' AND risk_category='High';",
+      "natural_description": "This rule identifies businesses classified as high risk and businesses located in Ahmedabad.",
+      "category_tags": [
+        "risk",
+        "location"
+      ],
+      "example_queries": [
+        "high risk companies",
+        "risky businesses",
+        "Ahmedabad businesses"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R041",
+      "sql_query": "SELECT invoice_id FROM payments WHERE payment_amount=0;",
+      "natural_description": "This rule identifies payments where no amount was received.",
+      "category_tags": [
+        "payment_failed"
+      ],
+      "example_queries": [
+        "zero payment",
+        "nil payment received"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R042",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_status=1 AND invoice_amount>800000;",
+      "natural_description": "This rule identifies high value invoices above 8 lakh rupees.",
+      "category_tags": [
+        "high_value"
+      ],
+      "example_queries": [
+        "invoices over 8 lakh",
+        "large billing amounts",
+        "high value"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R043",
+      "sql_query": "SELECT business_id FROM businesses WHERE created_at > CURRENT_DATE - INTERVAL '30 days';",
+      "natural_description": "This rule identifies invoices older than 30 days.",
+      "category_tags": [
+        "date_filter"
+      ],
+      "example_queries": [
+        "invoices older than 30 days"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R044",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE EXTRACT(YEAR FROM invoice_date)=EXTRACT(YEAR FROM CURRENT_DATE);",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r044",
+        "find r044"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R045",
+      "sql_query": "SELECT invoice_id FROM invoices ORDER BY invoice_date ASC LIMIT 5;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r045",
+        "find r045"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R046",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING COUNT(DISTINCT DATE_TRUNC('month',invoice_date))>6;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r046",
+        "find r046"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R047",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount BETWEEN 500000 AND 700000;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r047",
+        "find r047"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R048",
+      "sql_query": "SELECT business_id FROM businesses WHERE gst_number LIKE 'GST000%';",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r048",
+        "find r048"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R049",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE fraud_flag=1 AND invoice_date > CURRENT_DATE - INTERVAL '90 days';",
+      "natural_description": "This rule identifies invoices that have been flagged as fraudulent or suspicious and invoices older than 90 days.",
+      "category_tags": [
+        "fraud",
+        "date_filter"
+      ],
+      "example_queries": [
+        "fake bills",
+        "bogus invoices",
+        "fraud flagged",
+        "invoices older than 90 days"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R050",
+      "sql_query": "SELECT business_id FROM businesses WHERE registration_status=1 AND city='Bangalore';",
+      "natural_description": "This rule identifies businesses located in Bangalore.",
+      "category_tags": [
+        "location"
+      ],
+      "example_queries": [
+        "Bangalore businesses"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R051",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount > (SELECT AVG(invoice_amount)*1.5 FROM invoices);",
+      "natural_description": "This rule identifies invoices that exceed the overall average amount.",
+      "category_tags": [
+        "statistical"
+      ],
+      "example_queries": [
+        "above average invoices",
+        "larger than average",
+        "outliers"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R052",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING MAX(invoice_amount)>900000;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r052",
+        "find r052"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R053",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE gst_amount=invoice_amount*0.05;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r053",
+        "find r053"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R054",
+      "sql_query": "SELECT invoice_id FROM payments WHERE payment_status=0 AND payment_date < CURRENT_DATE - INTERVAL '30 days';",
+      "natural_description": "This rule identifies failed or pending payments and invoices older than 30 days.",
+      "category_tags": [
+        "payment_failed",
+        "date_filter"
+      ],
+      "example_queries": [
+        "payment failed",
+        "pending payment",
+        "unsuccessful transaction",
+        "invoices older than 30 days"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R055",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING COUNT(*) FILTER (WHERE fraud_flag=1)>1;",
+      "natural_description": "This rule identifies invoices that have been flagged as fraudulent or suspicious.",
+      "category_tags": [
+        "fraud"
+      ],
+      "example_queries": [
+        "fake bills",
+        "bogus invoices",
+        "fraud flagged"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R056",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_status=0 AND invoice_amount>300000;",
+      "natural_description": "This rule identifies unpaid or pending invoices and high value invoices above 3 lakh rupees.",
+      "category_tags": [
+        "unpaid",
+        "high_value"
+      ],
+      "example_queries": [
+        "unpaid invoices",
+        "pending dues",
+        "outstanding bills",
+        "invoices over 3 lakh",
+        "large billing amounts"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R057",
+      "sql_query": "SELECT business_id FROM businesses WHERE risk_category='Low' AND created_at < CURRENT_DATE - INTERVAL '2 years';",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r057",
+        "find r057"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R058",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount=(SELECT MAX(invoice_amount) FROM invoices);",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r058",
+        "find r058"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R059",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount=(SELECT MIN(invoice_amount) FROM invoices);",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r059",
+        "find r059"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R060",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING SUM(invoice_amount)>5000000;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r060",
+        "find r060"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R061",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_date > CURRENT_DATE - INTERVAL '7 days';",
+      "natural_description": "This rule identifies invoices older than 7 days.",
+      "category_tags": [
+        "date_filter"
+      ],
+      "example_queries": [
+        "invoices older than 7 days"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R062",
+      "sql_query": "SELECT business_id FROM businesses WHERE risk_category='High' AND city='Delhi';",
+      "natural_description": "This rule identifies businesses classified as high risk and businesses located in Delhi.",
+      "category_tags": [
+        "risk",
+        "location"
+      ],
+      "example_queries": [
+        "high risk companies",
+        "risky businesses",
+        "Delhi businesses"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R063",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE fraud_flag=0 AND gst_amount<invoice_amount*0.10;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r063",
+        "find r063"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R064",
+      "sql_query": "SELECT invoice_id FROM payments GROUP BY invoice_id HAVING SUM(payment_amount) < (SELECT invoice_amount FROM invoices WHERE invoices.invoice_id=payments.invoice_id);",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r064",
+        "find r064"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R065",
+      "sql_query": "SELECT business_id FROM businesses WHERE registration_status=0 AND created_at < CURRENT_DATE - INTERVAL '1 year';",
+      "natural_description": "This rule identifies unregistered or inactive businesses without valid GST registration.",
+      "category_tags": [
+        "registration"
+      ],
+      "example_queries": [
+        "unregistered companies",
+        "inactive businesses",
+        "no GST registration"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R066",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount > 2*(SELECT AVG(invoice_amount) FROM invoices);",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r066",
+        "find r066"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R067",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING COUNT(*) > (SELECT AVG(cnt) FROM (SELECT COUNT(*) cnt FROM invoices GROUP BY business_id) sub);",
+      "natural_description": "This rule identifies invoices that exceed the overall average amount.",
+      "category_tags": [
+        "statistical"
+      ],
+      "example_queries": [
+        "above average invoices",
+        "larger than average",
+        "outliers"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R068",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_status=1 AND invoice_date < CURRENT_DATE - INTERVAL '120 days';",
+      "natural_description": "This rule identifies invoices older than 120 days.",
+      "category_tags": [
+        "date_filter"
+      ],
+      "example_queries": [
+        "invoices older than 120 days"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R069",
+      "sql_query": "SELECT business_id FROM businesses WHERE gst_number IS NULL;",
+      "natural_description": "This rule identifies businesses with no GST number registered.",
+      "category_tags": [
+        "registration"
+      ],
+      "example_queries": [
+        "missing gstin",
+        "no gst number",
+        "businesses without gstin"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R070",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount > 750000 AND fraud_flag=0;",
+      "natural_description": "This rule identifies high value invoices above 8 lakh rupees.",
+      "category_tags": [
+        "high_value"
+      ],
+      "example_queries": [
+        "invoices over 8 lakh",
+        "large billing amounts",
+        "high value"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R071",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE gst_amount > invoice_amount*0.25;",
+      "natural_description": "This rule identifies invoices where GST charged is abnormally high, above 25%.",
+      "category_tags": [
+        "gst_mismatch"
+      ],
+      "example_queries": [
+        "excess gst",
+        "overcharged tax",
+        "high gst"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R072",
+      "sql_query": "SELECT business_id FROM businesses WHERE city IN ('Mumbai','Delhi');",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r072",
+        "find r072"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R073",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_date BETWEEN CURRENT_DATE - INTERVAL '180 days' AND CURRENT_DATE - INTERVAL '90 days';",
+      "natural_description": "This rule identifies invoices older than 180 days.",
+      "category_tags": [
+        "date_filter"
+      ],
+      "example_queries": [
+        "invoices older than 180 days"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R074",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING COUNT(*) FILTER (WHERE invoice_status=0)>3;",
+      "natural_description": "This rule identifies unpaid or pending invoices.",
+      "category_tags": [
+        "unpaid"
+      ],
+      "example_queries": [
+        "unpaid invoices",
+        "pending dues",
+        "outstanding bills"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R075",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE fraud_flag=1 AND invoice_status=1;",
+      "natural_description": "This rule identifies invoices that have been flagged as fraudulent or suspicious.",
+      "category_tags": [
+        "fraud"
+      ],
+      "example_queries": [
+        "fake bills",
+        "bogus invoices",
+        "fraud flagged"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R076",
+      "sql_query": "SELECT business_id FROM businesses WHERE risk_category='High' AND registration_status=1;",
+      "natural_description": "This rule identifies businesses classified as high risk.",
+      "category_tags": [
+        "risk"
+      ],
+      "example_queries": [
+        "high risk companies",
+        "risky businesses"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R077",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount > 400000 AND invoice_status=0;",
+      "natural_description": "This rule identifies unpaid or pending invoices and high value invoices above 4 lakh rupees.",
+      "category_tags": [
+        "unpaid",
+        "high_value"
+      ],
+      "example_queries": [
+        "unpaid invoices",
+        "pending dues",
+        "outstanding bills",
+        "invoices over 4 lakh",
+        "large billing amounts"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R078",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING SUM(gst_amount)>1000000;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r078",
+        "find r078"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R079",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_date < (SELECT MIN(invoice_date) FROM invoices)+INTERVAL '30 days';",
+      "natural_description": "This rule identifies invoices older than 30 days.",
+      "category_tags": [
+        "date_filter"
+      ],
+      "example_queries": [
+        "invoices older than 30 days"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R080",
+      "sql_query": "SELECT business_id FROM businesses WHERE created_at = (SELECT MAX(created_at) FROM businesses);",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r080",
+        "find r080"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R081",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount > (SELECT AVG(invoice_amount)+STDDEV(invoice_amount) FROM invoices);",
+      "natural_description": "This rule identifies invoices that exceed the overall average amount.",
+      "category_tags": [
+        "statistical"
+      ],
+      "example_queries": [
+        "above average invoices",
+        "larger than average",
+        "outliers"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R082",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING STDDEV(invoice_amount)>200000;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r082",
+        "find r082"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R083",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount > 900000 AND gst_amount < invoice_amount*0.15;",
+      "natural_description": "This rule identifies high value invoices above 9 lakh rupees.",
+      "category_tags": [
+        "high_value"
+      ],
+      "example_queries": [
+        "invoices over 9 lakh",
+        "large billing amounts",
+        "high value"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R084",
+      "sql_query": "SELECT business_id FROM businesses WHERE registration_status=1 AND risk_category='Medium';",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r084",
+        "find r084"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R085",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_status=0 AND fraud_flag=0;",
+      "natural_description": "This rule identifies unpaid or pending invoices.",
+      "category_tags": [
+        "unpaid"
+      ],
+      "example_queries": [
+        "unpaid invoices",
+        "pending dues",
+        "outstanding bills"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R086",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING COUNT(*) > 15;",
+      "natural_description": "This rule identifies businesses with more than 15 invoices.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r086",
+        "find r086"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R087",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount IN (SELECT invoice_amount FROM invoices GROUP BY invoice_amount HAVING COUNT(*)>1);",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r087",
+        "find r087"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R088",
+      "sql_query": "SELECT business_id FROM businesses WHERE city='Mumbai' AND created_at < CURRENT_DATE - INTERVAL '3 years';",
+      "natural_description": "This rule identifies businesses located in Mumbai.",
+      "category_tags": [
+        "location"
+      ],
+      "example_queries": [
+        "Mumbai businesses"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R089",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount > 600000 AND invoice_date > CURRENT_DATE - INTERVAL '30 days';",
+      "natural_description": "This rule identifies high value invoices above 6 lakh rupees and invoices older than 30 days.",
+      "category_tags": [
+        "high_value",
+        "date_filter"
+      ],
+      "example_queries": [
+        "invoices over 6 lakh",
+        "large billing amounts",
+        "high value",
+        "invoices older than 30 days"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R090",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING SUM(invoice_amount) > (SELECT AVG(total) FROM (SELECT SUM(invoice_amount) total FROM invoices GROUP BY business_id) sub);",
+      "natural_description": "This rule identifies invoices that exceed the overall average amount.",
+      "category_tags": [
+        "statistical"
+      ],
+      "example_queries": [
+        "above average invoices",
+        "larger than average",
+        "outliers"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R091",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE fraud_flag=1 AND gst_amount < invoice_amount*0.10;",
+      "natural_description": "This rule identifies invoices that have been flagged as fraudulent or suspicious.",
+      "category_tags": [
+        "fraud"
+      ],
+      "example_queries": [
+        "fake bills",
+        "bogus invoices",
+        "fraud flagged"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R092",
+      "sql_query": "SELECT business_id FROM businesses WHERE risk_category='Low' AND registration_status=1;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r092",
+        "find r092"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R093",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount > 850000;",
+      "natural_description": "This rule identifies high value invoices above 8 lakh rupees.",
+      "category_tags": [
+        "high_value"
+      ],
+      "example_queries": [
+        "invoices over 8 lakh",
+        "large billing amounts",
+        "high value"
+      ],
+      "difficulty": "simple"
+    },
+    {
+      "rule_id": "R094",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING COUNT(*) FILTER (WHERE fraud_flag=1)>2;",
+      "natural_description": "This rule identifies invoices that have been flagged as fraudulent or suspicious.",
+      "category_tags": [
+        "fraud"
+      ],
+      "example_queries": [
+        "fake bills",
+        "bogus invoices",
+        "fraud flagged"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R095",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_status=1 AND invoice_amount < 50000;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r095",
+        "find r095"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R096",
+      "sql_query": "SELECT business_id FROM businesses WHERE city='Delhi' AND risk_category='High';",
+      "natural_description": "This rule identifies businesses classified as high risk and businesses located in Delhi.",
+      "category_tags": [
+        "risk",
+        "location"
+      ],
+      "example_queries": [
+        "high risk companies",
+        "risky businesses",
+        "Delhi businesses"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R097",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_amount > (SELECT PERCENTILE_CONT(0.9) WITHIN GROUP (ORDER BY invoice_amount) FROM invoices);",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r097",
+        "find r097"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R098",
+      "sql_query": "SELECT business_id FROM invoices GROUP BY business_id HAVING SUM(invoice_amount) < 100000;",
+      "natural_description": "This rule applies a compliance filter using SQL logic.",
+      "category_tags": [
+        "compliance"
+      ],
+      "example_queries": [
+        "rule r098",
+        "find r098"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "rule_id": "R099",
+      "sql_query": "SELECT invoice_id FROM invoices WHERE invoice_date < CURRENT_DATE - INTERVAL '365 days';",
+      "natural_description": "This rule identifies invoices older than 365 days.",
+      "category_tags": [
+        "date_filter"
+      ],
+      "example_queries": [
+        "invoices older than 365 days"
+      ],
+      "difficulty": "moderate"
+    },
+    {
+      "rule_id": "R100",
+      "sql_query": "SELECT business_id FROM businesses WHERE registration_status=0;",
+      "natural_description": "This rule identifies unregistered or inactive businesses without valid GST registration.",
+      "category_tags": [
+        "registration"
+      ],
+      "example_queries": [
+        "unregistered companies",
+        "inactive businesses",
+        "no GST registration"
+      ],
+      "difficulty": "simple"
+    }
+  ]
+}

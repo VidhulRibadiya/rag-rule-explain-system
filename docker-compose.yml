@@ -1,0 +1,608 @@
+# # # networks:
+# # #   ruleexplain-network:
+# # #     driver: bridge
+
+# # # volumes:
+# # #   minio-data:
+# # #   redis-data:
+# # #   ollama-data:
+# # #   backend-data:
+# # #   postgres-data:
+
+# # # services:
+
+# # #   # -------------------------
+# # #   # POSTGRES (Database)
+# # #   # -------------------------
+# # #   postgres:
+# # #     image: postgres:15
+# # #     container_name: gst-postgres
+# # #     restart: always
+# # #     environment:
+# # #       POSTGRES_USER: admin
+# # #       POSTGRES_PASSWORD: admin123
+# # #       POSTGRES_DB: gstdb
+# # #     ports:
+# # #       - "5432:5432"
+# # #     volumes:
+# # #       - postgres-data:/var/lib/postgresql/data
+# # #     networks:
+# # #       - ruleexplain-network
+
+# # #   # -------------------------
+# # #   # MINIO (Object Storage)
+# # #   # -------------------------
+# # #   minio:
+# # #     image: minio/minio:latest
+# # #     container_name: ruleexplain-minio
+# # #     command: server /data --console-address ":9001"
+# # #     restart: always
+# # #     environment:
+# # #       MINIO_ROOT_USER: admin
+# # #       MINIO_ROOT_PASSWORD: password123
+# # #     ports:
+# # #       - "9000:9000"
+# # #       - "9001:9001"
+# # #     volumes:
+# # #       - minio-data:/data
+# # #     networks:
+# # #       - ruleexplain-network
+
+# # #   # -------------------------
+# # #   # REDIS (Cache)
+# # #   # -------------------------
+# # #   redis:
+# # #     image: redis:7
+# # #     container_name: ruleexplain-redis
+# # #     restart: always
+# # #     ports:
+# # #       - "6379:6379"
+# # #     volumes:
+# # #       - redis-data:/data
+# # #     networks:
+# # #       - ruleexplain-network
+
+# # #   # -------------------------
+# # #   # OLLAMA (LLM)
+# # #   # -------------------------
+# # #   ollama:
+# # #     image: ollama/ollama:latest
+# # #     container_name: ruleexplain-ollama
+# # #     restart: always
+# # #     ports:
+# # #       - "11434:11434"
+# # #     volumes:
+# # #       - ollama-data:/root/.ollama
+# # #     networks:
+# # #       - ruleexplain-network
+
+# # #   # -------------------------
+# # #   # BACKEND (FastAPI)
+# # #   # -------------------------
+# # #   backend:
+# # #     build: ./backend
+# # #     container_name: ruleexplain-backend
+# # #     restart: "no"
+# # #     ports:
+# # #       - "8001:8000"
+# # #     depends_on:
+# # #       - redis
+# # #       - ollama
+# # #       - minio
+# # #       - postgres
+# # #     environment:
+# # #       # Redis
+# # #       REDIS_HOST: redis
+# # #       REDIS_PORT: 6379
+
+# # #       # Ollama
+# # #       OLLAMA_URL: http://ollama:11434/api/generate
+# # #       OLLAMA_MODEL: llama3.2:3b
+
+# # #       # MinIO
+# # #       MINIO_ENDPOINT: minio:9000
+# # #       MINIO_ACCESS_KEY: admin
+# # #       MINIO_SECRET_KEY: password123
+# # #       MINIO_BUCKET: rule-metadata
+
+# # #       # Postgres
+# # #       DB_HOST: postgres
+# # #       DB_PORT: 5432
+# # #       DB_USER: admin
+# # #       DB_PASSWORD: admin123
+# # #       DB_NAME: gstdb
+
+# # #     volumes:
+# # #       # - backend-data:/app/data
+# # #       - ./metadata:/app/metadata
+# #       # - ./backend/local_models:/app/local_models
+
+# # #     networks:
+# # #       - ruleexplain-network
+
+# # #   # -------------------------
+# # #   # CHAINLIT (Frontend)
+# # #   # -------------------------
+# # #   chainlit:
+# # #     build: ./chainlit_app
+# # #     container_name: ruleexplain-chainlit
+# # #     restart: always
+# # #     ports:
+# # #       - "8000:8000"
+# # #     depends_on:
+# # #       - backend
+# # #     networks:
+# # #       - ruleexplain-network
+
+# # version: "3.9"
+
+# # networks:
+# #   ruleexplain-network:
+# #     driver: bridge
+
+# # volumes:
+# #   minio-data:
+# #   redis-data:
+# #   ollama-data:
+# #   postgres-data:
+
+# # services:
+
+# #   # -------------------------
+# #   # POSTGRES
+# #   # -------------------------
+# #   postgres:
+# #     image: postgres:15
+# #     container_name: gst-postgres
+# #     restart: always
+# #     environment:
+# #       POSTGRES_USER: admin
+# #       POSTGRES_PASSWORD: admin123
+# #       POSTGRES_DB: gstdb
+# #     ports:
+# #       - "5432:5432"
+# #     volumes:
+# #       - postgres-data:/var/lib/postgresql/data
+# #     networks:
+# #       - ruleexplain-network
+
+
+# #   # -------------------------
+# #   # MINIO
+# #   # -------------------------
+# #   minio:
+# #     image: minio/minio:latest
+# #     container_name: ruleexplain-minio
+# #     command: server /data --console-address ":9001"
+# #     restart: always
+# #     environment:
+# #       MINIO_ROOT_USER: admin
+# #       MINIO_ROOT_PASSWORD: password123
+# #     ports:
+# #       - "9100:9000"
+# #       - "9001:9001"
+# #     volumes:
+# #       - minio-data:/data
+# #     networks:
+# #       - ruleexplain-network
+
+
+# #   # -------------------------
+# #   # REDIS
+# #   # -------------------------
+# #   redis:
+# #     image: redis:7
+# #     container_name: ruleexplain-redis
+# #     restart: always
+# #     ports:
+# #       - "6379:6379"
+# #     volumes:
+# #       - redis-data:/data
+# #     networks:
+# #       - ruleexplain-network
+
+
+# #   # -------------------------
+# #   # OLLAMA
+# #   # -------------------------
+# #   ollama:
+# #     image: ollama/ollama:latest
+# #     container_name: ruleexplain-ollama
+# #     restart: always
+# #     ports:
+# #       - "11434:11434"
+# #     volumes:
+# #       - ollama-data:/root/.ollama
+# #     networks:
+# #       - ruleexplain-network
+
+
+# #   # -------------------------
+# #   # BACKEND (FastAPI)
+# #   # -------------------------
+# #   backend:
+# #     build: ./backend
+# #     container_name: ruleexplain-backend
+# #     restart: always
+# #     ports:
+# #       - "8001:8000"
+# #     depends_on:
+# #       - redis
+# #       - ollama
+# #       - minio
+# #       - postgres
+# #     environment:
+# #       PYTHONUNBUFFERED: 1
+
+# #       # Redis
+# #       REDIS_HOST: ruleexplain-redis
+# #       REDIS_PORT: 6379
+
+# #       # Ollama
+# #       OLLAMA_URL: http://ollama:11434/api/generate
+# #       OLLAMA_MODEL: llama3
+# #       LLM_MODEL: llama3.2:3b
+
+# #       # MinIO
+# #       MINIO_ENDPOINT: minio:9000
+# #       MINIO_ACCESS_KEY: admin
+# #       MINIO_SECRET_KEY: password123
+# #       MINIO_BUCKET: rule-metadata
+
+# #       # Postgres
+# #       DB_HOST: postgres
+# #       DB_PORT: 5432
+# #       DB_USER: admin
+# #       DB_PASSWORD: admin123
+# #       DB_NAME: gstdb
+
+# #     volumes:
+# #       - ./metadata:/app/metadata
+# #       - ./backend/local_models:/app/local_models
+
+# #     networks:
+# #       - ruleexplain-network
+
+
+# #   # -------------------------
+# #   # CHAINLIT
+# #   # -------------------------
+# #   chainlit:
+# #     build: ./chainlit_app
+# #     container_name: ruleexplain-chainlit
+# #     restart: always
+# #     ports:
+# #       - "8000:8000"
+# #     depends_on:
+# #       - backend
+# #     environment:
+# #       CHAINLIT_AUTH_SECRET: ${CHAINLIT_AUTH_SECRET}
+# #     networks:
+# #       - ruleexplain-network
+
+
+
+
+
+
+
+
+# version: "3.9"
+
+# networks:
+#   ruleexplain-network:
+#     driver: bridge
+
+# volumes:
+#   minio-data:
+#   redis-data:
+#   ollama-data:
+#   postgres-data:
+
+# services:
+
+#   # ─── PostgreSQL ──────────────────────────────────────────────────────────────
+#   postgres:
+#     image: postgres:15
+#     container_name: gst-postgres
+#     restart: always
+#     environment:
+#       POSTGRES_USER: admin
+#       POSTGRES_PASSWORD: admin123
+#       POSTGRES_DB: gstdb
+#     ports:
+#       - "5432:5432"
+#     volumes:
+#       - postgres-data:/var/lib/postgresql/data
+#     networks:
+#       - ruleexplain-network
+#     healthcheck:
+#       test: ["CMD-SHELL", "pg_isready -U admin -d gstdb"]
+#       interval: 5s
+#       timeout: 5s
+#       retries: 10
+
+#   # ─── MinIO ───────────────────────────────────────────────────────────────────
+#   minio:
+#     image: minio/minio:latest
+#     container_name: ruleexplain-minio
+#     command: server /data --console-address ":9001"
+#     restart: always
+#     environment:
+#       MINIO_ROOT_USER: admin
+#       MINIO_ROOT_PASSWORD: password123
+#     ports:
+#       - "9100:9000"
+#       - "9001:9001"
+#     volumes:
+#       - minio-data:/data
+#     networks:
+#       - ruleexplain-network
+
+#   # ─── Redis ───────────────────────────────────────────────────────────────────
+#   redis:
+#     image: redis:7
+#     container_name: ruleexplain-redis
+#     restart: always
+#     ports:
+#       - "6379:6379"
+#     volumes:
+#       - redis-data:/data
+#     networks:
+#       - ruleexplain-network
+
+#   # ─── Ollama ──────────────────────────────────────────────────────────────────
+#   ollama:
+#     image: ollama/ollama:latest
+#     container_name: ruleexplain-ollama
+#     restart: always
+#     ports:
+#       - "11434:11434"
+#     volumes:
+#       - ollama-data:/root/.ollama
+#     networks:
+#       - ruleexplain-network
+
+#   # ─── Backend (FastAPI RAG) ────────────────────────────────────────────────
+#   backend:
+#     build: ./backend
+#     container_name: ruleexplain-backend
+#     restart: always
+#     ports:
+#       - "8001:8000"
+#     depends_on:
+#       postgres:
+#         condition: service_healthy
+#       redis:
+#         condition: service_started
+#       ollama:
+#         condition: service_started
+#       minio:
+#         condition: service_started
+#     environment:
+#       PYTHONUNBUFFERED: 1
+#       REDIS_HOST: ruleexplain-redis
+#       REDIS_PORT: 6379
+#       OLLAMA_URL: http://ruleexplain-ollama:11434/api/generate
+#       LLM_MODEL: llama3.2:3b
+#       MINIO_ENDPOINT: minio:9000
+#       MINIO_ACCESS_KEY: admin
+#       MINIO_SECRET_KEY: password123
+#       MINIO_BUCKET: rule-metadata
+#       DB_HOST: gst-postgres
+#       DB_PORT: 5432
+#       DB_USER: admin
+#       DB_PASSWORD: admin123
+#       DB_NAME: gstdb
+#     volumes:
+#       - ./metadata:/app/metadata
+#       - ./backend/local_models:/app/local_models
+#     networks:
+#       - ruleexplain-network
+
+#   # ─── Chainlit (Frontend) ─────────────────────────────────────────────────
+#   chainlit:
+#     build: ./chainlit_app
+#     container_name: ruleexplain-chainlit
+#     restart: always
+#     ports:
+#       - "8000:8000"
+#     depends_on:
+#       postgres:
+#         condition: service_healthy
+#       backend:
+#         condition: service_started
+#     environment:
+#       # Required for Chainlit auth cookie signing
+#       CHAINLIT_AUTH_SECRET: ${CHAINLIT_AUTH_SECRET}
+
+#       # Required: DB connection for SQLAlchemyDataLayer + app_users table
+#       # Without these the chat history is NEVER saved
+#       DB_HOST: gst-postgres
+#       DB_PORT: 5432
+#       DB_USER: admin
+#       DB_PASSWORD: admin123
+#       DB_NAME: gstdb
+
+#       # Optional: override password salt for extra security
+#       # PASSWORD_SALT: change_this_in_production
+#     networks:
+#       - ruleexplain-network
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+version: "3.9"
+
+networks:
+  ruleexplain-network:
+    driver: bridge
+
+volumes:
+  minio-data:
+  redis-data:
+  ollama-data:
+  postgres-data:
+
+services:
+
+  # ─── PostgreSQL ──────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:15
+    container_name: gst-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: gstdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - ruleexplain-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d gstdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ─── MinIO ───────────────────────────────────────────────────────────────────
+  minio:
+    image: minio/minio:latest
+    container_name: ruleexplain-minio
+    command: server /data --console-address ":9001"
+    restart: always
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: password123
+    ports:
+      - "9100:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+    networks:
+      - ruleexplain-network
+
+  # ─── Redis ───────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7
+    container_name: ruleexplain-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - ruleexplain-network
+
+  # ─── Ollama ──────────────────────────────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ruleexplain-ollama
+    restart: always
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - ruleexplain-network
+
+  # ─── Backend (FastAPI RAG) ────────────────────────────────────────────────
+  backend:
+    build: ./backend
+    container_name: ruleexplain-backend
+    restart: always
+    ports:
+      - "8001:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      ollama:
+        condition: service_started
+      minio:
+        condition: service_started
+    environment:
+      PYTHONUNBUFFERED: 1
+      REDIS_HOST: ruleexplain-redis
+      REDIS_PORT: 6379
+      OLLAMA_URL: http://ruleexplain-ollama:11434/api/generate
+      LLM_MODEL: llama3.2:3b
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: admin
+      MINIO_SECRET_KEY: password123
+      MINIO_BUCKET: rule-metadata
+      DB_HOST: gst-postgres
+      DB_PORT: 5432
+      DB_USER: admin
+      DB_PASSWORD: admin123
+      DB_NAME: gstdb
+      # ── Model paths: load from local disk, NOT from HuggingFace internet ──
+      # This is the fix for "All connection attempts failed" —
+      # without these, sentence-transformers tries to download the model
+      # every restart which hangs Docker for minutes (or forever).
+      EMBEDDING_MODEL: /app/local_models/bge-m3
+      CROSS_ENCODER_MODEL: /app/local_models/bge-reranker-large
+    volumes:
+      - ./metadata:/app/metadata
+      - ./backend/local_models:/app/local_models
+    networks:
+      - ruleexplain-network
+    # ── Healthcheck: only mark backend healthy when HTTP is accepting requests ─
+    # Chainlit depends_on backend condition: service_healthy (below),
+    # so it will NOT start until this passes — no more ConnectError on startup.
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 36          # 36 × 10s = 6 min max wait
+      start_period: 300s   # bge-m3 (2.27GB) takes 3-5 min to load on CPU
+
+  # ─── Chainlit (Frontend) ─────────────────────────────────────────────────
+  chainlit:
+    build: ./chainlit_app
+    container_name: ruleexplain-chainlit
+    restart: always
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      backend:
+        condition: service_healthy   # wait for backend HTTP to be ready, not just started
+    environment:
+      # Required for Chainlit auth cookie signing
+      CHAINLIT_AUTH_SECRET: ${CHAINLIT_AUTH_SECRET}
+
+      # Required: DB connection for SQLAlchemyDataLayer + app_users table
+      # Without these the chat history is NEVER saved
+      DB_HOST: gst-postgres
+      DB_PORT: 5432
+      DB_USER: admin
+      DB_PASSWORD: admin123
+      DB_NAME: gstdb
+
+      # Optional: override password salt for extra security
+      # PASSWORD_SALT: change_this_in_production
+    networks:
+      - ruleexplain-network
